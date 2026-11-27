@@ -1,0 +1,10 @@
+#include<stdio.h>
+int main(){
+    int patientid[]={101,102,103,104,105};
+    int *ptr=&patientid[2];
+    printf("the value of patientid[2] %d",*ptr);
+    printf("the memory address of patientid[2] is %p",ptr);
+    *ptr=203;
+    printf("updated value and memory address\n");
+    printf("updated  id value %d",*ptr);
+}
