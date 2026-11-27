@@ -1,0 +1,29 @@
+#include<stdio.h>
+int calculatetotal(int *arr,int size)
+{
+    int total=0;
+    for(int i=0;i<size;i++){
+        total+=*(arr+i);
+    }
+    return total;
+    
+}
+
+int main(){
+    int department1[3]={6000,7000,8000};
+int department2[4]={4500,8000,5500,6500};
+    int *deptptr[2]={department1,department2};
+    int size[2]={3,4};
+    for(int i=0;i<2;i++){
+        printf("department %d\n",i+1);
+        for(int j=0;j<size[i];j++){
+            printf("patient charges %d value %d memory address%p \n",j+1,*(deptptr[i]+j),deptptr[i]+j);
+                }
+                
+        int total=calculatetotal(deptptr[i],size[i]);
+        printf("total charges of department %d %d",i+1,total);
+    }
+}
+        
+        
+    
