@@ -1,0 +1,64 @@
+#include <stdio.h>
+
+// 1. Yahan arr ke aage [5][3] lagayein
+void displayRecords(int arr[5][3]) {
+    printf("--- Hospital Medical Test Records ---\n");
+    for (int i = 0; i < 5; i++) {
+        printf("Patient %d: ", i + 1);
+        for (int j = 0; j < 3; j++) {
+            printf("%d ", arr[i][j]);
+        }
+        printf("\n");
+    }
+}
+
+// 2. Yahan row ke aage [3] lagayein
+int calculateTotal(int row[3]) {
+    int sum = 0;
+    for (int j = 0; j < 3; j++) {
+        sum += row[j];
+    }
+    return sum;
+}
+
+float calculateAverage(int total) {
+    return (float)total / 3.0;
+}
+
+// 3. Yahan arr ke aage [5][3] lagayein aur max mein arr[0][j] likhein
+void findHighest(int arr[5][3]) {
+    printf("\n--- Highest Score in Each Test ---\n");
+    for (int j = 0; j < 3; j++) {
+        int max = arr[0][j];
+        for (int i = 1; i < 5; i++) {
+            if (arr[i][j] > max) {
+                max = arr[i][j];
+            }
+        }
+        printf("Test %d Highest: %d\n", j + 1, max);
+    }
+}
+
+int main() {
+    // 4. Yahan records ke aage [5][3] lagayein (ISI LINE PAR ERROR THA)
+    int records[5][3] = {
+        {80, 75, 90},
+        {65, 70, 60},
+        {95, 88, 92},
+        {70, 82, 78},
+        {85, 90, 84}
+    };
+
+    displayRecords(records);
+
+    printf("\n--- Patient Totals & Averages ---\n");
+    for (int i = 0; i < 5; i++) {
+        int total = calculateTotal(records[i]);
+        float avg = calculateAverage(total);
+        printf("Patient %d -> Total: %d | Average: %.2f\n", i + 1, total, avg);
+    }
+
+    findHighest(records);
+
+    return 0;
+}
