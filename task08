@@ -1,0 +1,14 @@
+#include<stdio.h>
+int main(){
+    FILE *ptr=fopen(patientrecords.txt,"r");
+    if(ptr==NULL){
+        printf("file doesnot exist");
+        return 1;
+    }
+    int id,result;
+    char name;
+   for (int i = 0; i < 3; i++) {
+    fscanf(ptr, "%d %s %d", &id, name, &result);
+    printf("ID: %d Name: %s Result: %d\n", id, name, result);
+       fclose(ptr);
+}
