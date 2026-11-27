@@ -1,0 +1,12 @@
+#include<stdio.h>
+int main(){
+    FILE *ptr=fopen(patientrecords.txt,"w");
+    if(ptr==NULL){
+        printf("file doesnot exist");
+        return 1;
+    }
+    fprintf(ptr,"101 ali 92\n");
+    fprintf(ptr,"102 sara 82\n");
+    fprintf(ptr,"103 aisha 72\n");
+    fclose(ptr);
+}
