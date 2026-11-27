@@ -1,0 +1,30 @@
+#include<stdio.h>
+int main(){
+    int medicalrecords[2][3][4]={{{50,60,70,80},{30,40,20,10},{20,30,40,50}},{{20,30,40,50},{20,80,69,56},{34,56,78,90}}};
+    for(int i=0;i<2;i++){
+        printf("department %d \n",i+1);
+         for(int j=0;j<3;j++){
+             int highest=medicalrecords[i][j][0];
+             printf("test %d \n",j+1);
+             for(int k=0;k<4;k++){
+                 printf("%d\n",medicalrecords[i][j][k]);
+                 if(medicalrecords[i][j][k]>highest){
+                     highest=medicalrecords[i][j][k];
+                 }
+             
+         }
+              printf("highest %d in test %d\n",j+1,highest);
+         } 
+        
+    
+    printf("patient wise  total department %d",i+1);
+    for(int k=0;k<4;k++){
+        int ptotal=0;
+    for(int j=0;j<3;j++){
+        ptotal+=medicalrecords[i][j][k];
+    
+        printf("dept %d \n test %d \n patient %d \n",i+1,j+1,ptotal);
+    }
+}
+}
+}
